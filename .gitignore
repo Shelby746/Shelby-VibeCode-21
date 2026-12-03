@@ -2,7 +2,8 @@ node_modules/
 dist/
 release/
 release-debug/
-build/
+build/*
+!build/secure
 resources/engine/*.exe
 *.log
 assets/.icons.log

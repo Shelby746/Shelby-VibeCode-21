@@ -1,0 +1,9 @@
+{
+  "builtAt": "2026-12-03T13:56:41.951Z",
+  "bytenode": true,
+  "shards": 4,
+  "vault": [
+    "manifest.json",
+    "payload.bin"
+  ]
+}
