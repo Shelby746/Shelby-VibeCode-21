@@ -1,0 +1,40 @@
+SHELBY VIBECODER 02 — SECURE SOURCE PACKAGE
+
+Source tree
+  src/main       Electron main process, engine bootstrap, ACP bridge,
+                 attachments, vault loader, transcript store
+  src/preload    Context-isolated IPC bridge
+  src/renderer   React 19 UI (Sidebar, ProjectBar, Track, Composer, Queue,
+                 JailbreakPanel, Instruments, Settings, About, overlays)
+  src/shared     Shared types
+  scripts        build, encrypt, dev, icon, banner, UI check
+  directives     Engine directive prompt (shelby.md)
+  resources      Bundled engine (opencode-cli.exe, 252.5 MB)
+  assets         icon, installer art, license, edition screenshots
+
+Compiled + encrypted output — build/secure/
+  main/index.js          loader (482 B)
+  main/main.obf.jsc      V8 bytecode
+  preload/index.js       loader (488 B)
+  preload/preload.obf.jsc
+  vault/payload.bin      renderer vault, AES-256-GCM, 281,793 B
+  vault/manifest.json    HMAC manifest
+
+The plaintext dist/ tree is not shipped. Rebuild with:
+
+  npm.cmd install
+  npm.cmd run typecheck
+  npm.cmd run build
+  npm.cmd run secure
+
+SHA256 of the encrypted artifacts
+
+0062299869090c715e120c007385445625ad81084f78ae020bf838435438e5cb  build/secure/build-info.json
+f4fe88d47ec7e26959ff94ea48d628ba845ffc209902412bff7d2e081376751c  build/secure/main/index.js
+af6a9e3f3ad5039555ddcc3d81c8b44333066c511fd1ae8dee6e9029cd38108c  build/secure/main/main.obf.js
+104dcb3b51aa383d5a15888f36432e6cd368d77c99452e4d41ae614f759f9579  build/secure/main/main.obf.jsc
+e4da0cfbc91ec335cf5e9fba6c189a58d15d3db43a4bf74e08ce42b7d7e7f27e  build/secure/preload/index.js
+75ca9804a94c595996d43102f21a31c1d5dd4aeff30a1292e3d0a8f4fe9c229c  build/secure/preload/preload.obf.js
+946e00a1b33319096e07d538fc4d5fc6571e94249c011393de7ee3525e75d039  build/secure/preload/preload.obf.jsc
+2111e5f6c3dbaf8eaf119f6f9e8af7b618e70c837aae56db897e1bc657757976  build/secure/vault/manifest.json
+5d0b8d4501fb90e6797cf1967e1f667742f6482516a993cf445a59040f82d066  build/secure/vault/payload.bin

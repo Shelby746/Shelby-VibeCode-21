@@ -1,0 +1,132 @@
+/* ─────────────────────────────────────────────────────────────
+   SHELBY VIBECODER 02 — token system
+   Three themes, one geometry. Every colour in global.css resolves
+   from this file, so a theme swap never leaks a hardcoded value.
+   ───────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="amoled"] {
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg: #000000;
+  --bg-deep: #000000;
+  --topbar: #000000;
+  --statusbar: #000000;
+  --panel: #070708;
+  --panel-2: #0c0c0e;
+  --panel-3: #121215;
+  --field: #08080a;
+  --code: #050506;
+
+  /* borders */
+  --line: #17171a;
+  --line-2: #26262b;
+  --line-3: #34343b;
+
+  /* type */
+  --text: #f6f7f8;
+  --dim: #a2a8b2;
+  --faint: #636a75;
+  --on-brand: #ffffff;
+
+  /* brand */
+  --blue: #2f56e0;
+  --blue-bright: #4d74ff;
+  --blue-soft: rgba(77, 116, 255, 0.14);
+  --blue-line: rgba(77, 116, 255, 0.42);
+  --blue-glow: rgba(77, 116, 255, 0.3);
+  --amber: #f0a030;
+  --amber-soft: rgba(240, 160, 48, 0.12);
+  --amber-line: rgba(240, 160, 48, 0.45);
+  --red: #e5484d;
+  --red-soft: rgba(229, 72, 77, 0.12);
+  --red-line: rgba(229, 72, 77, 0.45);
+  --green: #46c46b;
+  --green-soft: rgba(70, 196, 107, 0.12);
+
+  /* interaction */
+  --hover: rgba(255, 255, 255, 0.035);
+  --hover-2: rgba(255, 255, 255, 0.06);
+  --scrim: rgba(0, 0, 0, 0.72);
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 22px 60px rgba(0, 0, 0, 0.78);
+  --sheen: rgba(255, 255, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.03);
+
+  /* geometry */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 9px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --h-control: 28px;
+  --h-row: 34px;
+  --topbar-h: 50px;
+  --status-h: 28px;
+
+  /* type scale */
+  --font-ui: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+}
+
+[data-theme="midblue"] {
+  color-scheme: dark;
+
+  --bg: #050b18;
+  --bg-deep: #03070f;
+  --topbar: #060d1d;
+  --statusbar: #060d1d;
+  --panel: #0a1428;
+  --panel-2: #0f1b33;
+  --panel-3: #15233f;
+  --field: #081124;
+  --code: #060e1e;
+
+  --line: #17253f;
+  --line-2: #22345a;
+  --line-3: #2e4370;
+
+  --text: #eaf0ff;
+  --dim: #9fb0d0;
+  --faint: #5f7397;
+  --on-brand: #ffffff;
+
+  --blue: #2f5ff0;
+  --blue-bright: #5b83ff;
+  --blue-soft: rgba(91, 131, 255, 0.16);
+  --blue-line: rgba(91, 131, 255, 0.44);
+  --blue-glow: rgba(91, 131, 255, 0.3);
+  --amber: #f2ab3c;
+  --amber-soft: rgba(242, 171, 60, 0.12);
+  --amber-line: rgba(242, 171, 60, 0.45);
+  --red: #ef5a60;
+  --red-soft: rgba(239, 90, 96, 0.12);
+  --red-line: rgba(239, 90, 96, 0.45);
+  --green: #4fd07a;
+  --green-soft: rgba(79, 208, 122, 0.12);
+
+  --hover: rgba(120, 160, 255, 0.06);
+  --hover-2: rgba(120, 160, 255, 0.1);
+  --scrim: rgba(2, 6, 14, 0.74);
+  --shadow-1: 0 2px 12px rgba(1, 4, 10, 0.6);
+  --shadow-2: 0 24px 64px rgba(1, 4, 10, 0.8);
+  --sheen: rgba(160, 190, 255, 0.2);
+  --grid-line: rgba(120, 160, 255, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur: 1ms;
+    --dur-slow: 1ms;
+  }
+}

@@ -1,0 +1,25 @@
+appId: com.shelby.vibecoder02.debug
+productName: SHELBY VIBECODER 02 DEBUG
+copyright: Copyright (c) 2026 Shelby746
+
+# Debug build: plaintext JavaScript, no vault, readable dist. Run it from the
+# unpacked folder (or unzip the shipped debug archive) next to resources/engine.
+directories:
+  output: release-debug
+  buildResources: assets
+
+files:
+  - dist/**/*
+  - package.json
+
+asar: false
+
+extraResources:
+  - from: resources/engine
+    to: engine
+  - from: directives
+    to: directives
+
+win:
+  icon: assets/icon.ico
+  executableName: ShelbyVibecoder02Debug

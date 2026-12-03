@@ -1,0 +1,65 @@
+appId: com.shelby.vibecoder02
+productName: SHELBY VIBECODER 02
+copyright: Copyright (c) 2026 Shelby746
+
+directories:
+  output: release
+  buildResources: assets
+
+# The plaintext dist/ tree is never shipped. These mappings place the
+# encrypted loaders at the paths the app already resolves at runtime:
+#   dist/main/index.js     -> loader for main.jsc / main.obf.js
+#   dist/preload/index.js  -> loader for preload.jsc / preload.obf.js
+files:
+  - from: build/secure/main
+    to: dist/main
+    filter:
+      - "**/*"
+  - from: build/secure/preload
+    to: dist/preload
+    filter:
+      - "**/*"
+  - package.json
+  - node_modules/bytenode/**/*
+
+asar: true
+asarUnpack:
+  - "**/*.jsc"
+
+extraResources:
+  # vaultDir() reads process.resourcesPath/vault when packaged.
+  - from: build/secure/vault
+    to: vault
+  - from: resources/engine
+    to: engine
+  - from: directives
+    to: directives
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icon.ico
+  executableName: ShelbyVibecoder02
+  artifactName: ShelbyVibecoder02-${version}-${arch}.${ext}
+
+nsis:
+  artifactName: ShelbyVibecoder02-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SHELBY VIBECODER 02
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeader: assets/installerHeader.bmp
+  installerSidebar: assets/installerSidebar.bmp
+  license: assets/LICENSE.txt
+
+portable:
+  artifactName: ShelbyVibecoder02-Portable-${version}-${arch}.${ext}

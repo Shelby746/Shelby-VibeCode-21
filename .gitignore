@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+release-debug/
+build/
+resources/engine/*.exe
+*.log
+assets/.icons.log
