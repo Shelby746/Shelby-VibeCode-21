@@ -141,22 +141,22 @@ All artifacts are published on the
 
 | Artifact | Size | Purpose |
 | --- | --- | --- |
-| `ShelbyVibecoder02-Setup-2.0.0-x64.exe` | 163.1 MB | NSIS installer, per-user, install directory selection, desktop and Start Menu shortcuts |
-| `ShelbyVibecoder02-Portable-2.0.0-x64.exe` | 162.7 MB | Single-file portable executable |
+| [`ShelbyVibecoder02-Setup-2.0.0-x64.exe`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v2.0.0/ShelbyVibecoder02-Setup-2.0.0-x64.exe) | 163.1 MB | NSIS installer, per-user, install directory selection, desktop and Start Menu shortcuts |
+| [`ShelbyVibecoder02-Portable-2.0.0-x64.exe`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v2.0.0/ShelbyVibecoder02-Portable-2.0.0-x64.exe) | 162.7 MB | Single-file portable executable |
 
 ### VIBECODER 01 — v1.0.0
 
 | Artifact | Size | Purpose |
 | --- | --- | --- |
-| `ShelbyVibecoder01-Setup-1.0.0-x64.exe` | 163.0 MB | NSIS installer, per-user |
-| `ShelbyVibecoder01-Portable-1.0.0-x64.exe` | 162.6 MB | Single-file portable executable |
+| [`ShelbyVibecoder01-Setup-1.0.0-x64.exe`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v1.0.0/ShelbyVibecoder01-Setup-1.0.0-x64.exe) | 163.0 MB | NSIS installer, per-user |
+| [`ShelbyVibecoder01-Portable-1.0.0-x64.exe`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v1.0.0/ShelbyVibecoder01-Portable-1.0.0-x64.exe) | 162.6 MB | Single-file portable executable |
 
 ### Source archive — v2.0.0-source
 
 | Artifact | Size | Contents |
 | --- | --- | --- |
-| `SHELBY.VIBECODER.02.SECURE.7z` | 78.4 MB | Complete source tree, compiled bytecode, encrypted renderer vault and bundled engine |
-| `SHA256SUMS-source.txt` | 97 B | SHA-256 checksum for the archive |
+| [`SHELBY.VIBECODER.02.SECURE.7z`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v2.0.0-source/SHELBY.VIBECODER.02.SECURE.7z) | 78.4 MB | Complete source tree, compiled bytecode, encrypted renderer vault and bundled engine |
+| [`SHA256SUMS-source.txt`](https://github.com/Shelby746/Shelby-VibeCode-21/releases/download/v2.0.0-source/SHA256SUMS-source.txt) | 97 B | SHA-256 checksum for the archive |
 
 The archive uses AES-256 with encrypted headers. The password is published in the
 release notes. Extract it with 7-Zip; the engine binary is under
