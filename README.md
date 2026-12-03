@@ -338,10 +338,11 @@ next launch creates clean stores. Settings → About shows the live paths.
 - **Engine** — the bundled OpenCode CLI is distributed unmodified and remains
   under its own license.
 - **Network** — the egress box reads the public IP at startup, at the end of each
-  turn and when a session ends. The probe tries `api.ipify.org`, then
-  `ifconfig.me`, then `icanhazip.com`. If a rotation endpoint is configured, it
-  receives a JSON `POST` on each refresh. No other request leaves the app
-  except the engine's calls to the selected model provider.
+  turn, when a session ends and on manual refresh. The probe tries
+  `api.ipify.org`, then `ifconfig.me`, then `icanhazip.com`. If a rotation
+  endpoint is configured, it receives a JSON `POST` on each refresh. No other
+  request leaves the app except the engine's calls to the selected model
+  provider.
 - **Binaries** — the installers are unsigned. Verify the SHA-256 checksums above
   before running a download.
 
