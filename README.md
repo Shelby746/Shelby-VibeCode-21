@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/Shelby746/Shelby-VibeCode-21?style=flat-square&label=release" alt="Latest release" />
+  <img src="https://img.shields.io/badge/release-2.0.0-2ea44f?style=flat-square" alt="Release 2.0.0" />
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?style=flat-square" alt="Windows 10/11 x64" />
   <img src="https://img.shields.io/badge/Electron-33-47848F?style=flat-square" alt="Electron 33" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square" alt="React 19" />
@@ -64,8 +64,8 @@ type reserved for machine values such as tokens, cost, IP addresses and paths.
 
 ## Editions
 
-Both editions share the engine bridge, transcript format and process model.
-VIBECODER 02 is the current interface; VIBECODER 01 is the original console and
+Both editions run the same bundled engine. VIBECODER 02 is the current interface
+and the main subject of this document; VIBECODER 01 is the original console and
 remains available on the Releases page.
 
 | | VIBECODER 02 | VIBECODER 01 |
@@ -75,7 +75,6 @@ remains available on the Releases page.
 | Sessions | Sidebar rail with search, drafts and queue | Garage |
 | Composer | Queue, drafts, up to 10 attachments per message | Prompt composer |
 | Telemetry | Nine-box inspector and status bar | Nine-box instrument rail and status bar |
-| Settings | 13-tab settings deck | Settings from the console chrome |
 | Distribution | NSIS installer, portable EXE | NSIS installer, portable EXE |
 
 ## Features
@@ -118,8 +117,8 @@ remains available on the Releases page.
 
 ### VIBECODER 01
 
-- **Timing panel** — session clock with start, elapsed and finish states, plus lap
-  count and last-lap timing.
+- **Timing panel** — session clock with start, elapsed and finish states, mirrored
+  in the status bar.
 - **Instruments** — the same nine boxes: token gauge, cost, last lap, laps, model,
   mode and speed, egress IP, working directory and toolchain.
 - **Console chrome** — build and plan modes, model picker and speed selector in
@@ -208,7 +207,8 @@ bar to select a working directory, and Settings to configure the model provider.
 
 Use **Windows Settings → Apps**, or run the uninstaller from the install
 directory. The portable build is removed by deleting the executable. User data
-under `%APPDATA%\SHELBY VIBECODER 02` is not removed automatically.
+under `%APPDATA%\SHELBY VIBECODER 02` and the engine config under
+`%APPDATA%\ShelbyVibecoder02` are not removed automatically.
 
 ## Build from source
 
@@ -232,8 +232,8 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-`npm.cmd run dev` starts Vite and launches Electron against the development
-server with the debug configuration.
+`npm.cmd run dev` builds the main and preload bundles with esbuild, starts Vite,
+and launches Electron against the dev server with hot reload for the renderer.
 
 ### Production
 
@@ -249,8 +249,8 @@ npm.cmd run secure
 | `build` | `dist/` with main, preload and renderer bundles |
 | `secure` | `scripts/encrypt.mjs`, then electron-builder with `electron-builder.secure.yml`; installer and portable EXE in `release/` |
 
-The secure build requires the engine binary. Without it, packaging completes but
-the installed application cannot start the engine.
+The secure build expects the engine binary at `resources/engine/opencode-cli.exe`.
+Without it, the packaged application has no engine to start.
 
 ### Debug build
 
@@ -296,8 +296,8 @@ src/
                attachments, identity, transcript store, vault loader
   preload/     Context-isolated IPC bridge
   renderer/    React 19 interface
-    components/ Sidebar, ProjectBar, Track, Composer, Queue, Instruments,
-                Settings, About, screens and overlays
+    components/ Sidebar, ProjectBar, Track, Composer, Instruments,
+                JailbreakPanel, Settings, About, screens and overlays
     styles/     tokens.css, global.css and modern.css
     assets/     Inter and JetBrains Mono woff2 subsets
   shared/      Types shared across the process boundary
